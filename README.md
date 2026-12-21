@@ -6,6 +6,7 @@ Features
 
 • Universal Line Highlighting: Works over any shell (bash, zsh) or CLI tool output using an in-memory vt100 screen buffer.
 • Multi-Line Selection: Move up and down across terminal rows and extend selections across contiguous lines.
+• Scrollback Navigation: Keep the highlight anchored to the text while scrolling through up to 2000 lines of history above the viewport. A `[SCROLL -N]` marker shows the current offset.
 • Zero-Dependency Clipboard Sync: Copies selected lines directly to your host device clipboard using OSC 52 escape sequences (\x1b]52;c;<base64>\x07), working seamlessly across ChromeOS Terminal (hterm) and Termux.
 • Panic-Safe Terminal Restoration: Automatically restores raw mode and cursor visibility on exit or error.
 
@@ -76,9 +77,17 @@ Alt + Up
 Alt + Down
 	Move highlight down one row
 k (in Highlight Mode)
-	Move highlight up one row
+	Move highlight up one row (scrolls into history at the top row)
 j (in Highlight Mode)
-	Move highlight down one row
+	Move highlight down one row (scrolls back toward live output at the bottom)
+PageUp (in Highlight Mode)
+	Jump up one full page through scrollback history
+PageDown (in Highlight Mode)
+	Jump down one full page toward live output
+Ctrl + U (in Highlight Mode)
+	Jump up half a page through scrollback history
+Ctrl + D (in Highlight Mode)
+	Jump down half a page toward live output
 
 
 Multi-Line Selection
@@ -98,10 +107,11 @@ Hotkey	Action
 Enter or y (in Highlight Mode)
 	Copy plain text of highlighted row(s) to clipboard via OSC 52 and exit Highlight Mode
 Esc or q (in Highlight Mode)
-	Clear highlight overlay and return to normal shell Passthrough Mode
+	Clear highlight overlay, reset scrollback to the live screen, and return to normal shell Passthrough Mode
 
 
 Troubleshooting
 
 • OSC 52 Paste Not Working: Ensure clipboard write permissions are enabled in your terminal emulator settings (in ChromeOS Terminal, press Ctrl+Shift+P and verify clipboard permissions are allowed).
+• Copy Includes Scrollback Lines: Selections stay anchored to line coordinates while the viewport scrolls, so `Enter` or `y` copies the exact plain text of all selected lines, including lines above the live viewport.
 • Linker Error (cannot find -llog or -lunwind): This happens in Termux proot when cargo inherits Termux's Android toolchain. Ensure RUSTUP_HOME, CARGO_HOME, and PATH point to /root/.rustup and /root/.cargo, then run cargo clean && cargo build --release.

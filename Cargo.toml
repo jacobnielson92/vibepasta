@@ -9,7 +9,7 @@ base64 = "0.22"
 crossterm = "0.28"
 portable-pty = "0.8"
 signal-hook = "0.3"
-vt100 = "0.15"
+vt100 = "0.16"
 
 [profile.release]
 opt-level = 3
