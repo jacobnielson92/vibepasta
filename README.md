@@ -20,7 +20,7 @@ sudo apt update && sudo apt install -y build-essential curl pkg-config
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 source "$HOME/.cargo/env"
 
-git clone https://github.com ~/vibepasta
+git clone https://github.com/jacobnielson92/vibepasta.git ~/vibepasta
 cd ~/vibepasta
 cargo build --release
 sudo cp target/release/line-highlighter /usr/local/bin/
